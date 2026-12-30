@@ -13,6 +13,8 @@ import com.example.kotlinproject.core.network.HttpClientFactory
 import com.example.kotlinproject.portfolio.data.PortfolioRepositoryImpl
 import com.example.kotlinproject.portfolio.domain.PortfolioRepository
 import com.example.kotlinproject.portfolio.presentation.PortfolioViewModel
+import com.example.kotlinproject.trade.domain.BuyCoinUseCase
+import com.example.kotlinproject.trade.domain.SellCoinUseCase
 import io.ktor.client.HttpClient
 import org.koin.core.context.startKoin
 import org.koin.core.module.Module
@@ -55,4 +57,9 @@ val sharedModule = module {
     singleOf(::KtorCoinsRemoteDataSource).bind<CoinsRemoteDataSource>()
     singleOf(::GetCoinDetailsUseCase)
     singleOf(::GetCoinPriceHistoryUseCase)
+
+    // trade
+    singleOf(::BuyCoinUseCase)
+    singleOf(::SellCoinUseCase)
+
 }
