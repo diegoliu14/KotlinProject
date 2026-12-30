@@ -1,4 +1,4 @@
-package com.example.kotlinproject.network
+package com.example.kotlinproject.core.network
 
 import io.ktor.client.statement.HttpResponse
 import com.example.kotlinproject.core.domain.*

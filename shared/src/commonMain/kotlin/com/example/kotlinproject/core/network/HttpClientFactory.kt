@@ -1,4 +1,4 @@
-package com.example.kotlinproject.network
+package com.example.kotlinproject.core.network
 
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.HttpClientEngine

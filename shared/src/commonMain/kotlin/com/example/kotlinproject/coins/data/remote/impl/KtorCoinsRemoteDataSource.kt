@@ -6,7 +6,7 @@ import com.example.kotlinproject.coins.data.remote.dto.CoinsResponseDto
 import com.example.kotlinproject.coins.domain.api.CoinsRemoteDataSource
 import com.example.kotlinproject.core.domain.DataError
 import com.example.kotlinproject.core.domain.Result
-import com.example.kotlinproject.network.safeCall
+import com.example.kotlinproject.core.network.safeCall
 import io.ktor.client.HttpClient
 
 import io.ktor.client.request.get

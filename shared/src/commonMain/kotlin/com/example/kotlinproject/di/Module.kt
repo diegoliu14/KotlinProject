@@ -1,12 +1,15 @@
 package com.example.kotlinproject.di
 
+import androidx.room.RoomDatabase
 import com.example.kotlinproject.coins.data.remote.impl.KtorCoinsRemoteDataSource
 import com.example.kotlinproject.coins.domain.GetCoinDetailsUseCase
 import com.example.kotlinproject.coins.domain.GetCoinPriceHistoryUseCase
 import com.example.kotlinproject.coins.domain.GetCoinsListUseCase
 import com.example.kotlinproject.coins.domain.api.CoinsRemoteDataSource
 import com.example.kotlinproject.coins.presentation.CoinsListViewModel
-import com.example.kotlinproject.network.HttpClientFactory
+import com.example.kotlinproject.core.database.portfolio.PortfolioDatabase
+import com.example.kotlinproject.core.database.portfolio.getPortfolioDatabase
+import com.example.kotlinproject.core.network.HttpClientFactory
 import io.ktor.client.HttpClient
 import org.koin.core.context.startKoin
 import org.koin.core.module.Module
@@ -32,6 +35,11 @@ val sharedModule = module {
 
     // core
     single<HttpClient> { HttpClientFactory.create(get()) }
+
+    // portfolio
+    single {
+        getPortfolioDatabase(get<RoomDatabase.Builder<PortfolioDatabase>>())
+    }
 
     // coins list
     viewModel { CoinsListViewModel(get(), get()) }
