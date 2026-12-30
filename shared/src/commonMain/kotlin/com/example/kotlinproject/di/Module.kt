@@ -2,6 +2,7 @@ package com.example.kotlinproject.di
 
 import com.example.kotlinproject.coins.data.remote.impl.KtorCoinsRemoteDataSource
 import com.example.kotlinproject.coins.domain.GetCoinDetailsUseCase
+import com.example.kotlinproject.coins.domain.GetCoinPriceHistoryUseCase
 import com.example.kotlinproject.coins.domain.GetCoinsListUseCase
 import com.example.kotlinproject.coins.domain.api.CoinsRemoteDataSource
 import com.example.kotlinproject.coins.presentation.CoinsListViewModel
@@ -33,8 +34,9 @@ val sharedModule = module {
     single<HttpClient> { HttpClientFactory.create(get()) }
 
     // coins list
-    viewModel { CoinsListViewModel(get()) }
+    viewModel { CoinsListViewModel(get(), get()) }
     singleOf(::GetCoinsListUseCase)
     singleOf(::KtorCoinsRemoteDataSource).bind<CoinsRemoteDataSource>()
     singleOf(::GetCoinDetailsUseCase)
+    singleOf(::GetCoinPriceHistoryUseCase)
 }
